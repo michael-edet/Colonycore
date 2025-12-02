@@ -1,0 +1,98 @@
+
+
+
+.float-icon {
+  position: fixed;
+  background-color: #2980b9;
+  top: 85%;
+  left: 80%;
+  flex: 1;
+/*  text-align: center; 
+  border: -80px; */
+  border-radius: 100px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  height: 70px;
+  width: 70px;
+  box-shadow: 0px 0px 6px 6px #0000003B;
+  float: inherit;
+}
+
+.float-img {
+/*  width: 80%;
+  max-width: 190px;
+  border-radius: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); */
+}
+
+
+.plus {
+  font-size: 2rem;
+  text-align: center;
+  color: white;
+  justify-content: center;
+  font-weight: 3rem;
+  align-items: center;
+  margin-top: 10px;
+}
+
+
+.float-icon:hover {
+  
+}
+
+/*  .hero-image {
+  flex: 1;
+  text-align: center;
+  border: -100px;
+  
+}
+
+.profile-img {
+  width: 100%;
+  max-width: 190px;
+  border-radius: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); */
+  
+  /* pop up icons */
+  .float-logos {
+    position: fixed;
+    background-color: transparent; 
+    top: 62%;
+    left: 80%;
+    flex: 1;
+    /*  text-align: center; 
+      border: -80px; */
+  /*  border-radius: 100px; */
+   /* display: flex; */
+    justify-content: space-between;
+    text-align: center;
+    height: 70px;
+    width: 70px;
+  /*  box-shadow: 0px 0px 6px 6px #0000003B; */
+  }
+  
+  
+  .float-log {
+    display: flex;
+  }
+  
+  .p-icon {
+    background-color: #2980b9;
+    height: 50px;
+    width: 50px;
+    color: white;
+    border: 4px solid white;
+    border-radius: 20px;
+    text-align: center;
+    justify-content: center;
+    box-shadow: 5px 10px 20px #000000;
+  }
+  
+ p strong {
+    text-shadow: 10px 3px 5px #000000;
+    color: white;
+    margin-right: auto;
+  }
+  
