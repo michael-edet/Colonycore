@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colony Core - Enhancing Digital Life</title>
+    <style>
+        :root {
+            --colony-core-blue: #3498db;
+            --planet-play-black: #000000;
+            --planet-play-green: #00ff00;
+            --viral-son-light-blue: #87CEEB;
+            --viral-son-white: #ffffff;
+            --planet-colony-black: #000000;
+            --planet-colony-green: #00ff00;
+            --freelancer-orange: #FF8C00;
+            --freelancer-black: #000000;
+            --freelancer-white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--colony-core-blue);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #f1c40f;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #f1c40f;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--colony-core-blue), #2980b9);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #f1c40f;
+            color: #333;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #f39c12;
+            transform: translateY(-3px);
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--colony-core-blue);
+            font-size: 2.5rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-logo {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .product-info p {
+            margin-bottom: 20px;
+        }
+        
+        .product-btn {
+            display: block;
+            text-align: center;
+            padding: 10px 0;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        /* Planet Play Styles */
+        .planet-play {
+            background-color: var(--planet-play-black);
+        }
+        
+        .planet-play .product-logo {
+            background-color: var(--planet-play-black);
+            color: var(--planet-play-green);
+        }
+        
+        .planet-play .product-info {
+            background-color: var(--planet-play-black);
+            color: white;
+        }
+        
+        .planet-play .product-btn {
+            background-color: var(--planet-play-green);
+            color: var(--planet-play-black);
+        }
+        
+        .planet-play .product-btn:hover {
+            background-color: #00cc00;
+        }
+        
+        /* Viral Son Styles */
+        .viral-son {
+            background-color: var(--viral-son-white);
+        }
+        
+        .viral-son .product-logo {
+            background-color: var(--viral-son-white);
+            color: var(--viral-son-light-blue);
+        }
+        
+        .viral-son .product-info {
+            background-color: var(--viral-son-white);
+            color: #333;
+        }
+        
+        .viral-son .product-btn {
+            background-color: var(--viral-son-light-blue);
+            color: white;
+        }
+        
+        .viral-son .product-btn:hover {
+            background-color: #5dade2;
+        }
+        
+        /* Planet Colony Styles */
+        .planet-colony {
+            background-color: var(--planet-colony-black);
+        }
+        
+        .planet-colony .product-logo {
+            background-color: var(--planet-colony-black);
+            color: var(--planet-colony-green);
+        }
+        
+        .planet-colony .product-info {
+            background-color: var(--planet-colony-black);
+            color: white;
+        }
+        
+        .planet-colony .product-btn {
+            background-color: var(--planet-colony-green);
+            color: var(--planet-colony-black);
+        }
+        
+        .planet-colony .product-btn:hover {
+            background-color: #00cc00;
+        }
+        
+        /* Freelancer's Colony Styles */
+        .freelancer-colony {
+            background-color: var(--freelancer-white);
+        }
+        
+        .freelancer-colony .product-logo {
+            background-color: var(--freelancer-white);
+            color: var(--freelancer-orange);
+        }
+        
+        .freelancer-colony .product-info {
+            background-color: var(--freelancer-white);
+            color: #333;
+        }
+        
+        .freelancer-colony .product-btn {
+            background-color: var(--freelancer-orange);
+            color: white;
+        }
+        
+        .freelancer-colony .product-btn:hover {
+            background-color: #e67e22;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--colony-core-blue);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--colony-core-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Colony<span>Core</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Enhancing Digital Life Through Innovation</h1>
+            <p>Colony Core develops cutting-edge technologies designed to simplify and enrich the digital experience for everyone. Our suite of tools connects, informs, and empowers users across the globe.</p>
+            <a href="#products" class="btn">Explore Our Technologies</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Technologies</h2>
+            <div class="products-grid">
+                <!-- Planet Play -->
+                <div class="product-card planet-play">
+                    <div class="product-logo">
+                        Planet Play
+                    </div>
+                    <div class="product-info">
+                        <h3>Planet Play</h3>
+                        <p>Aggregating music across all platforms to deliver the perfect listening experience. Access your favorite tracks from any service in one unified interface.</p>
+                        <a href="#" class="product-btn">Visit Planet Play</a>
+                    </div>
+                </div>
+                
+                <!-- Viral Son -->
+                <div class="product-card viral-son">
+                    <div class="product-logo">
+                        Viral Son
+                    </div>
+                    <div class="product-info">
+                        <h3>Viral Son</h3>
+                        <p>Your trusted source for trending news, entertainment, and community discussions. Stay informed with real-time updates and join the conversation.</p>
+                        <a href="#" class="product-btn">Visit Viral Son</a>
+                    </div>
+                </div>
+                
+                <!-- Planet Colony -->
+                <div class="product-card planet-colony">
+                    <div class="product-logo">
+                        Planet Colony
+                    </div>
+                    <div class="product-info">
+                        <h3>Planet Colony</h3>
+                        <p>Exploring the digital universe and bringing you the latest in entertainment, news, sport and technology. Your portal to the digital world.</p>
+                        <a href="#" class="product-btn">Visit Planet Colony</a>
+                    </div>
+                </div>
+                
+                <!-- Freelancer's Colony -->
+                <div class="product-card freelancer-colony">
+                    <div class="product-logo">
+                        Freelancer's Colony
+                    </div>
+                    <div class="product-info">
+                        <h3>Freelancer's Colony</h3>
+                        <p>A comprehensive platform for freelancers offering resources, education, and community support. Grow your career with our specialized tools.</p>
+                        <a href="#" class="product-btn">Visit Freelancer's Colony</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Colony Core</h3>
+                    <p>Developing innovative technologies to enhance digital experiences for everyone.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Technologies</h3>
+                    <ul>
+                        <li><a href="#">Planet Play</a></li>
+                        <li><a href="#">Viral Son</a></li>
+                        <li><a href="#">Planet Colony</a></li>
+                        <li><a href="#">Freelancer's Colony</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email: info@colonycore.com</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>Address: 123 Innovation Drive, Tech City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Colony Core. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add animation to product cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Apply initial styles and observe product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
